@@ -1,0 +1,170 @@
+.page-container {
+  display: flex;
+}
+
+.content {
+  margin-left: 240px;
+  width: calc(100% - 240px);
+  padding: 16px;
+}
+
+header {
+  padding: 16px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.jobs-container {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  margin-top: 24px;
+  padding: 24px;
+}
+
+.jobs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.jobs-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  padding: 6px 12px;
+}
+
+.search-box mat-icon {
+  color: #757575;
+  margin-right: 8px;
+}
+
+.search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+  width: 200px;
+}
+
+.state-filter {
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  padding: 6px 12px;
+  min-width: 150px;
+  outline: none;
+  border: none;
+  font-size: 14px;
+}
+
+.jobs-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.jobs-table th,
+.jobs-table td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.jobs-table th {
+  font-weight: 500;
+  color: #757575;
+  font-size: 13px;
+}
+
+.clickable-row {
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.clickable-row:hover {
+  background-color: #f5f5f5;
+}
+
+.state-indicator {
+  display: flex;
+  align-items: center;
+}
+
+.state-indicator.succeeded {
+  color: #4caf50;
+}
+
+.state-indicator.failed {
+  color: #f44336;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.status-dot.succeeded {
+  background-color: #4caf50;
+}
+
+.status-dot.failed {
+  background-color: #f44336;
+}
+
+.actions-cell {
+  width: 80px;
+  text-align: center;
+}
+
+.no-data {
+  text-align: center;
+  padding: 32px;
+  color: #757575;
+  font-style: italic;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  font-size: 14px;
+  color: #757575;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+}
+
+.pagination-controls button {
+  min-width: 32px;
+  padding: 0 8px;
+  margin: 0 4px;
+}
+
+.pagination-controls button.active {
+  background-color: #e0e0e0;
+}

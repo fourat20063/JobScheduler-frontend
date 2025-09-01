@@ -1,0 +1,69 @@
+<div class="popup-overlay">
+    <div class="popup-container">
+      <div class="popup-header">
+        <h1>Edit Job</h1>
+        <button class="close-button" (click)="onCancel()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+      
+      <div class="form-container">
+        <form [formGroup]="jobForm" (ngSubmit)="onSubmit()">
+          <div class="form-field">
+            <label for="jobName">JOB NAME</label>
+            <input
+              type="text"
+              id="jobName"
+              formControlName="jobName"
+              placeholder="jobName"
+              readonly
+            />
+            <div class="hint-message">Job name cannot be changed</div>
+          </div>
+          
+          <div class="form-field">
+            <label for="url">URL</label>
+            <input type="text" id="url" formControlName="url" placeholder="URL" />
+            <div
+              class="error-message"
+              *ngIf="jobForm.get('url')?.invalid && jobForm.get('url')?.touched"
+            >
+              Valid URL is required
+            </div>
+          </div>
+          
+          <div class="form-field">
+            <label for="cronExpression">Cron Expression</label>
+            <input
+              type="text"
+              id="cronExpression"
+              formControlName="cronExpression"
+              placeholder="cron expression"
+            />
+            <div
+              class="error-message"
+              *ngIf="
+                jobForm.get('cronExpression')?.invalid &&
+                jobForm.get('cronExpression')?.touched
+              "
+            >
+              Valid cron expression is required
+            </div>
+          </div>
+          
+          <div class="form-actions">
+            <button type="button" class="cancel-button" (click)="onCancel()">
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="confirm-button"
+              [disabled]="jobForm.invalid || jobForm.pristine"
+            >
+              Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>

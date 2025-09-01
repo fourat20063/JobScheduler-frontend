@@ -1,0 +1,167 @@
+.page-container {
+  display: flex;
+}
+
+.content {
+  margin-left: 240px;
+  width: calc(100% - 240px);
+  padding: 16px;
+}
+
+header {
+  padding: 16px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.jobs-container {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  margin-top: 24px;
+  padding: 24px;
+}
+
+.jobs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.jobs-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  padding: 6px 12px;
+  margin-right: 16px;
+}
+
+.search-box mat-icon {
+  color: #757575;
+  margin-right: 8px;
+}
+
+.search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+  width: 200px;
+}
+
+.jobs-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.jobs-table th,
+.jobs-table td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.jobs-table th {
+  font-weight: 500;
+  color: #757575;
+  font-size: 13px;
+}
+
+.schedule-description {
+  font-size: 12px;
+  color: #757575;
+  margin-top: 4px;
+}
+
+.actions-cell {
+  width: 150px;
+  text-align: right;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  font-size: 14px;
+  color: #757575;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pagination-controls button {
+  min-width: 32px;
+  padding: 0 8px;
+  margin: 0 4px;
+}
+
+.pagination-controls button.active {
+  background-color: #e0e0e0;
+}
+
+.no-jobs-message {
+  text-align: center;
+  padding: 32px;
+  color: #757575;
+  font-style: italic;
+}
+
+.loading-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  padding: 4px;
+}
+
+button[mat-icon-button] {
+  position: relative;
+  
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+// Add hover effect for table rows
+.jobs-table tbody tr {
+  transition: background-color 0.2s ease;
+  
+  &:hover {
+    background-color: #f5f5f5;
+  }
+}
+
+// Style for the restore button
+button[mat-icon-button] {
+  &:not(:disabled):hover {
+    background-color: rgba(0, 0, 0, 0.04);
+  }
+  
+  mat-icon {
+    color: #1976d2;
+  }
+}

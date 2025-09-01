@@ -1,0 +1,103 @@
+<div class="page-container">
+  <app-sidebar></app-sidebar>
+  <div class="content">
+    <header>
+      <h1>Deleted Jobs</h1>
+    </header>
+    <div class="jobs-container">
+      <div class="jobs-header">
+        <h2>All Deleted Jobs</h2>
+        <div class="actions">
+          <div class="search-box">
+            <mat-icon>search</mat-icon>
+            <input
+              type="text"
+              placeholder="Search by job name"
+              [(ngModel)]="searchQuery"
+            />
+          </div>
+        </div>
+      </div>
+
+      <table class="jobs-table">
+        <thead>
+          <tr>
+            <th>JOB NAME</th>
+            <th>SCHEDULE</th>
+            <th>URL</th>
+            <th>VERSION</th>
+            <th>DELETED AT</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let job of getPaginatedJobs()">
+            <td>{{ job?.jobName || "N/A" }}</td>
+            <td>
+              <div>{{ job?.cronExpression || "N/A" }}</div>
+              <div class="schedule-description">
+                {{
+                  job?.cronExpression
+                    ? getReadableCronDescription(job.cronExpression)
+                    : "N/A"
+                }}
+              </div>
+            </td>
+            <td>{{ job?.url || "N/A" }}</td>
+            <td>{{ job?.version || "N/A" }}</td>
+            <td>{{ formatDeletedAtTime(job.deletedAt) }}</td>
+            <td class="actions-cell">
+              <button
+                mat-icon-button
+                color="primary"
+                (click)="restoreJob(job.jobName)"
+                [disabled]="!job?.jobName"
+                matTooltip="Restore Job"
+              >
+                <mat-icon>restore</mat-icon>
+                <span class="loading-spinner" *ngIf="job.isRestoring">
+                  <mat-spinner diameter="20"></mat-spinner>
+                </span>
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="getPaginatedJobs().length === 0">
+            <td colspan="6" class="no-jobs-message">No deleted jobs found</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="pagination" *ngIf="getPaginatedJobs().length > 0">
+        <span>
+          Showing {{ (currentPage - 1) * pageSize + 1 }} to
+          {{ Math.min(currentPage * pageSize, totalJobs) }} of
+          {{ totalJobs }} deleted jobs
+        </span>
+        <div class="pagination-controls">
+          <button
+            mat-button
+            [disabled]="currentPage === 1"
+            (click)="goToPage(currentPage - 1)"
+          >
+            Previous
+          </button>
+          <button
+            mat-button
+            *ngFor="let page of getPages()"
+            [class.active]="page === currentPage"
+            (click)="goToPage(page)"
+          >
+            {{ page }}
+          </button>
+          <button
+            mat-button
+            [disabled]="currentPage === getPages().length"
+            (click)="goToPage(currentPage + 1)"
+          >
+            Next
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

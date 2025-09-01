@@ -1,0 +1,120 @@
+<div class="page-container">
+  <app-sidebar></app-sidebar>
+  <div class="content">
+    <header>
+      <h1>Dashboard</h1>
+    </header>
+
+    <div class="jobs-container">
+      <div class="jobs-header">
+        <h2>Dashboard Overview</h2>
+      </div>
+      <div class="dashboard-header">
+        <div class="stat-card total">
+          <div class="stat-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"
+              />
+            </svg>
+          </div>
+          <div class="stat-title">Total Jobs</div>
+          <div class="stat-value">{{ totalJobs }}</div>
+        </div>
+
+        <div class="stat-card success">
+          <div class="stat-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+              />
+            </svg>
+          </div>
+          <div class="stat-title">Successful</div>
+          <div class="stat-value">{{ succeededJobs }}</div>
+        </div>
+
+        <div class="stat-card failed">
+          <div class="stat-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"
+              />
+            </svg>
+          </div>
+          <div class="stat-title">Failed</div>
+          <div class="stat-value">{{ failedJobs }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="jobs-container" *ngIf="isBrowser">
+      <div class="jobs-header">
+        <h2>Job Execution Status</h2>
+      </div>
+      <div class="dashboard-graph">
+        <ng-container *ngIf="hasChartData(); else noChartData">
+          <canvas
+            baseChart
+            [data]="barChartData"
+            [options]="barChartOptions"
+            [type]="'bar'"
+          >
+          </canvas>
+        </ng-container>
+        <ng-template #noChartData>
+          <div class="no-data">No job execution data for the last 7 days.</div>
+        </ng-template>
+      </div>
+    </div>
+
+    <div class="jobs-container">
+      <div class="jobs-header">
+        <h2>Last Job Executions</h2>
+      </div>
+      <table class="jobs-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>TRIGGER TYPE</th>
+            <th>JOB NAME</th>
+            <th>EXECUTION TIME</th>
+            <th>STATE</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let job of lastExecutions">
+            <td>{{ job.id }}</td>
+            <td>{{ job.triggerType }}</td>
+            <td>{{ job.jobName }}</td>
+            <td>{{ formatDate(job.runnedAt) }}</td>
+            <td>
+              <div class="state-indicator" [ngClass]="job.state.toLowerCase()">
+                <span
+                  class="status-dot"
+                  [ngClass]="job.state.toLowerCase()"
+                ></span>
+                {{ job.state }}
+              </div>
+            </td>
+            <td class="actions-cell">
+              <button 
+                mat-icon-button 
+                color="primary"
+                (click)="showJobDetails(job); $event.stopPropagation();"
+                matTooltip="View Details"
+              >
+                <mat-icon>info</mat-icon>
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="lastExecutions.length === 0">
+            <td colspan="5" class="no-data">No job executions found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div *ngIf="loading">Loading dashboard...</div>

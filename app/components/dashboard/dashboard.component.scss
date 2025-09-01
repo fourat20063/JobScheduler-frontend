@@ -1,0 +1,226 @@
+.page-container {
+  display: flex;
+}
+
+.content {
+  margin-left: 240px;
+  width: calc(100% - 240px);
+  padding: 16px;
+}
+
+header {
+  padding: 16px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.jobs-container {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  margin-top: 24px;
+  padding: 24px;
+}
+
+.jobs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.jobs-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, #fff 0%, #f8f9ff 100%);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem 2.5rem;
+  min-width: 200px;
+  max-width: 280px;
+  text-align: center;
+  margin-right: 20px;
+  position: relative;
+  border: 1px solid #f0f0f0;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+}
+
+.stat-card .stat-icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card .stat-title {
+  font-size: 13px;
+  color: #6b7280;
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.stat-card .stat-value {
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1;
+}
+
+.stat-card.total {
+  border-left: 4px solid #3b82f6;
+  background: linear-gradient(135deg, #dbeafe 0%, #f0f9ff 100%);
+}
+
+.stat-card.total .stat-icon {
+  color: #3b82f6;
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.stat-card.total .stat-value {
+  color: #1e40af;
+}
+
+.stat-card.success {
+  border-left: 4px solid #10b981;
+  background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 100%);
+}
+
+.stat-card.success .stat-icon {
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.stat-card.success .stat-value {
+  color: #047857;
+}
+
+.stat-card.failed {
+  border-left: 4px solid #ef4444;
+  background: linear-gradient(135deg, #fee2e2 0%, #fef2f2 100%);
+}
+
+.stat-card.failed .stat-icon {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.stat-card.failed .stat-value {
+  color: #dc2626;
+}
+
+.dashboard-header {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 16px;
+  margin-top: 24px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.dashboard-graph {
+  width: 100%;
+}
+
+.dashboard-graph canvas {
+  max-height: 400px !important;
+  width: 100% !important;
+  flex: 1;
+}
+
+.jobs-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.jobs-table th,
+.jobs-table td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.jobs-table th {
+  font-weight: 500;
+  color: #757575;
+  font-size: 13px;
+}
+
+.state-indicator {
+  display: flex;
+  align-items: center;
+}
+
+.state-indicator.succeeded {
+  color: #4caf50;
+}
+
+.state-indicator.failed {
+  color: #f44336;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.status-dot.succeeded {
+  background-color: #4caf50;
+}
+
+.status-dot.failed {
+  background-color: #f44336;
+}
+
+.no-data {
+  text-align: center;
+  padding: 32px;
+  color: #757575;
+  font-style: italic;
+}
+
+// Responsive design for stat cards
+@media (max-width: 768px) {
+  .dashboard-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .stat-card {
+    margin-right: 0;
+    margin-bottom: 16px;
+    min-width: auto;
+    max-width: none;
+  }
+}

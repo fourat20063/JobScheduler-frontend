@@ -1,0 +1,71 @@
+<div class="page-container">
+  <app-sidebar></app-sidebar>
+
+  <div class="content">
+    <header>
+      <h1>Add New Job</h1>
+    </header>
+
+    <div class="form-container">
+      <form [formGroup]="jobForm" (ngSubmit)="onSubmit()">
+        <div class="form-field">
+          <label for="jobName">JOB NAME</label>
+          <input
+            type="text"
+            id="jobName"
+            formControlName="jobName"
+            placeholder="jobName"
+          />
+          <div
+            class="error-message"
+            *ngIf="
+              jobForm.get('jobName')?.invalid && jobForm.get('jobName')?.touched
+            "
+          >
+            Job name is required
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="url">URL</label>
+          <input type="text" id="url" formControlName="url" placeholder="URL" />
+          <div
+            class="error-message"
+            *ngIf="jobForm.get('url')?.invalid && jobForm.get('url')?.touched"
+          >
+            Valid URL is required
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="cronExpression">Cron Expression</label>
+          <input
+            type="text"
+            id="cronExpression"
+            formControlName="cronExpression"
+            placeholder="cron expression"
+          />
+          <div
+            class="error-message"
+            *ngIf="
+              jobForm.get('cronExpression')?.invalid &&
+              jobForm.get('cronExpression')?.touched
+            "
+          >
+            Valid cron expression is required
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="submit"
+            class="confirm-button"
+            [disabled]="jobForm.invalid"
+          >
+            Confirm
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

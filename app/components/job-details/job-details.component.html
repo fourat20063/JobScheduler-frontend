@@ -1,0 +1,21 @@
+<h2 mat-dialog-title>Job Details: {{ job.jobName }}</h2>
+<mat-dialog-content>
+  <div *ngIf="job.state === 'SUCCEEDED'" class="success-message">
+    <mat-icon>check_circle</mat-icon>
+    <p>The job was executed successfully</p>
+  </div>
+  
+  <div *ngIf="job.state === 'FAILED'" class="error-details">
+    <h3>Exception Message:</h3>
+    <div class="exception-message">{{ job.exceptionMessage }}</div>
+    
+    <h3>Stack Trace:</h3>
+    <div class="stack-trace">
+      <pre>{{ job.stackTrace }}</pre>
+    </div>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Close</button>
+</mat-dialog-actions>

@@ -1,0 +1,23 @@
+<div class="sidebar">
+  <div class="logo">
+    <h1>adad</h1>
+  </div>
+  <nav class="nav-menu">
+    <ul>
+      <li *ngFor="let item of navItems">
+        <a [routerLink]="item.route" routerLinkActive="active">
+          <mat-icon>{{ item.icon }}</mat-icon>
+          <span>{{ item.label }}</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Logout button at the bottom -->
+  <div class="logout-section">
+    <button class="logout-btn" (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>Logout</span>
+    </button>
+  </div>
+</div>
